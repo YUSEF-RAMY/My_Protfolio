@@ -7,6 +7,19 @@ import { cn } from '../../lib/utils';
 const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [onHome, setOnHome] = useState(() => {
+    const h = window.location.hash.replace(/^#/, '');
+    return !(h === '/certificates' || h === 'certificates');
+  });
+
+  useEffect(() => {
+    const onHash = () => {
+      const h = window.location.hash.replace(/^#/, '');
+      setOnHome(!(h === '/certificates' || h === 'certificates'));
+    };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,8 +34,18 @@ const Navbar: React.FC = () => {
     { name: 'Services', to: 'services' },
     { name: 'Experience', to: 'experience' },
     { name: 'Projects', to: 'projects' },
+    { name: 'Certificates', to: 'certificates' },
     { name: 'Contact', to: 'contact' },
   ];
+
+  const go = (to: string) => {
+    if (onHome) return;
+    window.location.hash = '#/';
+    setTimeout(() => {
+      const el = document.getElementById(to);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 80);
+  };
 
   return (
     <nav
@@ -38,6 +61,7 @@ const Navbar: React.FC = () => {
           to="home" 
           smooth={true} 
           duration={500} 
+          onClick={() => { if (!onHome) window.location.hash = '#/'; }}
           className="text-2xl font-bold cursor-pointer flex items-center gap-2"
         >
           {/* Logo Icon - بالألوان الجديدة */}
@@ -57,17 +81,28 @@ const Navbar: React.FC = () => {
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8">
           {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.to}
-              smooth={true}
-              duration={500}
-              spy={true}
-              activeClass="text-[#3a5a40] font-bold"
-              className="text-gray-300 hover:text-[#8b5e3c] cursor-pointer transition-colors text-sm uppercase tracking-widest font-medium"
-            >
-              {link.name}
-            </Link>
+            onHome ? (
+              <Link
+                key={link.name}
+                to={link.to}
+                smooth={true}
+                duration={500}
+                spy={true}
+                activeClass="text-[#3a5a40] font-bold"
+                className="text-gray-300 hover:text-[#8b5e3c] cursor-pointer transition-colors text-sm uppercase tracking-widest font-medium"
+              >
+                {link.name}
+              </Link>
+            ) : (
+              <a
+                key={link.name}
+                href={`#/${link.to === 'home' ? '' : ''}`}
+                onClick={(e) => { e.preventDefault(); go(link.to); }}
+                className="text-gray-300 hover:text-[#8b5e3c] cursor-pointer transition-colors text-sm uppercase tracking-widest font-medium"
+              >
+                {link.name}
+              </a>
+            )
           ))}
         </div>
 
@@ -90,17 +125,29 @@ const Navbar: React.FC = () => {
           >
             <div className="flex flex-col p-6 gap-6">
               {navLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.to}
-                  smooth={true}
-                  duration={500}
-                  onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium text-gray-300 hover:text-[#3a5a40] transition-colors flex items-center justify-between"
-                >
-                  {link.name}
-                  <span className="w-2 h-2 rounded-full bg-[#5c4033]/20 group-hover:bg-[#5c4033]" />
-                </Link>
+                onHome ? (
+                  <Link
+                    key={link.name}
+                    to={link.to}
+                    smooth={true}
+                    duration={500}
+                    onClick={() => setIsOpen(false)}
+                    className="text-lg font-medium text-gray-300 hover:text-[#3a5a40] transition-colors flex items-center justify-between"
+                  >
+                    {link.name}
+                    <span className="w-2 h-2 rounded-full bg-[#5c4033]/20 group-hover:bg-[#5c4033]" />
+                  </Link>
+                ) : (
+                  <a
+                    key={link.name}
+                    href="#/"
+                    onClick={(e) => { e.preventDefault(); setIsOpen(false); go(link.to); }}
+                    className="text-lg font-medium text-gray-300 hover:text-[#3a5a40] transition-colors flex items-center justify-between"
+                  >
+                    {link.name}
+                    <span className="w-2 h-2 rounded-full bg-[#5c4033]/20 group-hover:bg-[#5c4033]" />
+                  </a>
+                )
               ))}
             </div>
           </motion.div>

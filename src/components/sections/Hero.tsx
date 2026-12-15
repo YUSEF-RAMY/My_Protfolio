@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion'; // ضفت AnimatePresence عشان سلاسة تغيير النصوص
-import { ArrowRight, Mail } from 'lucide-react';
+import { ArrowRight, Mail, Download } from 'lucide-react';
 import { Link } from 'react-scroll';
 import ParticlesBackground from '../ui/ParticlesBackground';
 import CodeSnippet from '../ui/CodeSnippet';
@@ -73,26 +73,34 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.6 }}
           >
-            {/* الزر الأساسي - زيتي يقلب بني */}
             <Link to="projects" smooth={true} duration={500} offset={-70} className="w-full sm:w-auto">
                 <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                className="group relative w-full sm:w-64 px-8 py-4 bg-[#3a5a40] text-white rounded-full font-semibold overflow-hidden shadow-lg shadow-[#1a2f1a]/50 transition-all"
+                className="group relative w-full sm:w-56 px-8 py-4 bg-[#3a5a40] text-white rounded-full font-semibold overflow-hidden shadow-lg shadow-[#1a2f1a]/50 transition-all"
                 >
                 <span className="relative z-10 flex items-center justify-center gap-2">
-                    View My Work <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                    My Work <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                 </span>
                 <div className="absolute inset-0 bg-[#5c4033] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </motion.button>
             </Link>
 
-            {/* الزر الثانوي - بوردر بني */}
+            <a href={encodeURI('/CV/Yusef_Ramy_28CV.pdf')} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+                className="w-full sm:w-56 px-8 py-4 border-2 border-[#3a5a40] text-gray-200 rounded-full font-semibold hover:bg-[#3a5a40]/10 transition-colors flex items-center gap-2 justify-center"
+                >
+                View CV <Download size={20} />
+                </motion.button>
+            </a>
+
             <Link to="contact" smooth={true} duration={500} offset={-70} className="w-full sm:w-auto">
                 <motion.button
                 whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(92, 64, 51, 0.2)" }}
                 whileTap={{ scale: 0.95 }}
-                className="w-full sm:w-64 px-8 py-4 border-2 border-[#5c4033] text-gray-300 rounded-full font-semibold hover:bg-[#5c4033]/10 transition-colors flex items-center gap-2 justify-center"
+                className="w-full sm:w-56 px-8 py-4 border-2 border-[#5c4033] text-gray-300 rounded-full font-semibold hover:bg-[#5c4033]/10 transition-colors flex items-center gap-2 justify-center"
                 >
                 Contact Me <Mail size={20} />
                 </motion.button>
