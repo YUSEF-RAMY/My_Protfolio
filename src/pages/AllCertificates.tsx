@@ -4,6 +4,7 @@ import { ArrowLeft, Award, ExternalLink, Eye, FileText, X, BadgeCheck } from 'lu
 import SectionHeading from '../components/ui/SectionHeading';
 import Modal from '../components/ui/Modal';
 import { categories, certificates, fileUrl, thumbUrl, type Certificate } from '../data/certificates';
+import { preloadAssetsSequential } from '../lib/preloadAssets';
 
 const AllCertificates = () => {
   const [filter, setFilter] = useState<(typeof categories)[number]>('All');
@@ -20,6 +21,18 @@ const AllCertificates = () => {
       return a.title.localeCompare(b.title);
     });
   }, [filter]);
+
+  // preload thumbnails then full files sequentially in the background (browser cache)
+  useEffect(() => {
+    const thumbs = filtered.map((c) => thumbUrl(c)).filter((u): u is string => Boolean(u));
+    const files = filtered.map((c) => fileUrl(c));
+    preloadAssetsSequential([...thumbs, ...files]);
+  }, [filtered]);
+
+  useEffect(() => {
+    if (!selected) return;
+    preloadAssetsSequential([fileUrl(selected)]);
+  }, [selected]);
 
   return (
     <main className="pt-28 pb-20 bg-[#0a0a0a] min-h-screen">

@@ -4,6 +4,7 @@ import { Award, ExternalLink, FileText, Download, Eye, X, BadgeCheck, ChevronLef
 import SectionHeading from '../ui/SectionHeading';
 import Modal from '../ui/Modal';
 import { categories, cvPath, fileUrl, sortedCertificates, thumbUrl, type Certificate } from '../../data/certificates';
+import { preloadAssetsSequential } from '../../lib/preloadAssets';
 
 const Certificates = () => {
   const [filter, setFilter] = useState<(typeof categories)[number]>('All');
@@ -44,22 +45,17 @@ const Certificates = () => {
     el.scrollBy({ left: amount, behavior: 'smooth' });
   };
 
-  // warm the cache for the first few thumbs
+  // preload thumbs in the background, one-by-one (cached by the browser)
   useEffect(() => {
-    const head = document.head;
-    const links: HTMLLinkElement[] = [];
-    featured.slice(0, 4).forEach((c) => {
-      const href = thumbUrl(c);
-      if (!href) return;
-      const l = document.createElement('link');
-      l.rel = 'preload';
-      l.as = 'image';
-      l.href = href;
-      head.appendChild(l);
-      links.push(l);
-    });
-    return () => { links.forEach((l) => l.remove()); };
-  }, [featured]);
+    const urls = sortedCertificates.map((c) => thumbUrl(c)).filter((u): u is string => Boolean(u));
+    preloadAssetsSequential(urls);
+  }, []);
+
+  // when a certificate is opened, warm its full file so the "Open Full" feels instant
+  useEffect(() => {
+    if (!selected) return;
+    preloadAssetsSequential([fileUrl(selected)]);
+  }, [selected]);
 
   return (
     <section id="certificates" className="py-20 bg-[#0a0a0a] relative overflow-hidden">
