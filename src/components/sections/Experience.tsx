@@ -4,6 +4,22 @@ import SectionHeading from '../ui/SectionHeading';
 
 const experiences = [
   {
+    title: "DevOps Trainee",
+    company: "NTI (National Telecommunication Institute)",
+    period: "17 Oct - Present",
+    description: "3-month intensive DevOps training program (started 17 Oct). Covering Linux administration, cloud fundamentals, containerization, orchestration, automation, and professional soft skills through hands-on labs and projects.",
+    skills: ["Red Hat Admin I & II", "Cloud", "Docker", "Kubernetes", "OpenShift", "Ansible", "Git & GitHub", "Soft Skills"],
+    highlight: "3-Month Program"
+  },
+  {
+    title: "DevOps Trainee",
+    company: "DEPI (Digital Egypt Pioneers Initiative)",
+    period: "2025 · 6 Months",
+    description: "Completed a 6-month DevOps track under the Digital Egypt Pioneers Initiative. Built practical experience across the full DevOps toolchain, including Linux, source control, CI/CD, containerization, orchestration, configuration management, and cloud fundamentals.",
+    skills: ["Linux", "Git & GitHub", "Docker", "Kubernetes", "OpenShift", "Ansible", "CI/CD", "Cloud"],
+    highlight: "6-Month Program"
+  },
+  {
     title: "Full-Stack Web Development Trainee",
     company: "ITI (Information Technology Institute)",
     period: "2024 - Present",

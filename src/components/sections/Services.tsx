@@ -34,9 +34,9 @@ const Services = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-12">
           {services.map((service, index) => (
-            <Card key={index} className="h-full border-none bg-[#111] hover:bg-[#161616] transition-all group p-8 rounded-2xl">
+            <Card key={index} className="h-full border-none bg-[#111] hover:bg-[#161616] group p-8 rounded-2xl">
               {/* Icon Container - تعديل الألوان هنا للبني والزيتي */}
-              <div className="w-14 h-14 bg-[#3a5a40]/20 rounded-xl flex items-center justify-center mb-6 text-[#3a5a40] group-hover:bg-[#5c4033] group-hover:text-white transition-all duration-500 shadow-lg shadow-[#1a2f1a]/20">
+              <div className="w-14 h-14 bg-[#3a5a40]/20 rounded-xl flex items-center justify-center mb-6 text-[#3a5a40] group-hover:bg-[#5c4033] group-hover:text-white transition-colors duration-300 shadow-lg shadow-[#1a2f1a]/20">
                 <service.icon size={32} />
               </div>
               
@@ -44,7 +44,7 @@ const Services = () => {
                 {service.title}
               </h3>
               
-              <p className="text-gray-400 dark:text-gray-400 leading-relaxed text-sm">
+              <p className="text-gray-400 leading-relaxed text-sm">
                 {service.description}
               </p>
             </Card>
